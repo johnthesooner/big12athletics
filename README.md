@@ -2,7 +2,7 @@
 
 In July 2024 the University of Oklahoma left the Big 12 for the SEC, college sports' deepest conference. This project measures what happened next, using 30 years of conference history, sourced results for every SEC season, and Texas (which moved the same day) as a control group.
 
-**[Read the story page →](docs/index.html)** (plain-English findings with interactive charts) · [Full report](reports/OU_SEC_Performance.md) · [Methodology](docs/METHODOLOGY.md)
+**[Read the story page →](https://johnthesooner.github.io/big12athletics/)** (plain-English findings with interactive charts) · [Full report](reports/OU_SEC_Performance.md) · [Methodology](docs/METHODOLOGY.md)
 
 ![Oklahoma conference titles per year](reports/ou_titles_per_year.png)
 

@@ -33,7 +33,7 @@ Conference titles barely register in football and men's basketball. Add SP+/FPI 
 
 ## 6. Productization
 
-- Turn on GitHub Pages: Settings → Pages → deploy from branch, folder `/docs`. The site is already committed and kept current by CI.
+- [x] GitHub Pages serves `/docs` from `main` at https://johnthesooner.github.io/big12athletics/ (turned on 2026-12-25).
 - Add a scheduled CI job each June, after the Directors' Cup final, that runs `ou-sec validate` and opens an issue listing the rows needed for the new season.
 - Choose and add a license (the repo has none yet). This is the owner's decision.
 - Optional: publish the package (`pip install ou-sec`) and add a `CHANGELOG.md`.
