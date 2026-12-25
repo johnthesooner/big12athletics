@@ -150,16 +150,50 @@ def _load_supplement(path, scraped, problems):
     return pd.DataFrame(rows, columns=scraped.columns)
 
 
-def load_big12_titles(directory=None, supplement=None):
+def _load_co_champions(path, scraped, problems):
+    """Co-champions the scraped tables leave out (they name one school per title).
+
+    A row may only add a school to a title the scrape already has, so this file
+    can complete a shared title but never replace a champion or add a season.
+    """
+    if path is None or not Path(path).exists():
+        return scraped.iloc[0:0]
+    raw = _read_raw(path, cfg.CO_CHAMPION_COLUMNS)
+    awarded = scraped[~scraped['champion'].isin(['', '—'])]
+    credited = set(zip(awarded['sport'], awarded['Season'], awarded['title_type'], awarded['champion'], strict=True))
+    slots = {key[:3] for key in credited}
+    rows = []
+    for i, r in raw.iterrows():
+        tag = f'{Path(path).name} row {i + 2} ({r["sport"]} {r["season_label"]})'
+        key = (r['sport'], r['season_label'], normalize_title_type(r['column']))
+        if pd.isna(r['champion']):
+            problems.append(f'{tag}: champion is required')
+            continue
+        if key not in slots:
+            problems.append(f'{tag}: no scraped title for {key}; co-champions may only join an existing one')
+        if (*key, r['champion']) in credited:
+            problems.append(f'{tag}: {r["champion"]} is already credited with this title')
+        credited.add((*key, r['champion']))
+        if r['confidence'] not in cfg.CONFIDENCE_LEVELS - {'missing'}:
+            problems.append(f'{tag}: confidence must be high, medium or low')
+        if not str(r['source_url']).startswith('https://'):
+            problems.append(f'{tag}: source_url must be https://')
+        rows.append({'Season': key[1], 'title_type': key[2], 'champion': r['champion'],
+                     'shared': True, 'sport': key[0], 'origin': 'co-champion'})
+    return pd.DataFrame(rows, columns=scraped.columns)
+
+
+def load_big12_titles(directory=None, supplement=None, co_champions=None):
     """Long-format table: one row per (sport, season, title type, champion).
 
-    The curated supplement is applied by default only with the default data
-    directory, so a caller pointing at its own tables never gets the repo's
+    The curated supplement and co-champions are applied by default only with the
+    default data directory, so a caller pointing at its own tables never gets the repo's
     rows mixed in.
     """
     if directory is None:
         directory = cfg.BIG12_DIR
         supplement = cfg.BIG12_SUPPLEMENT if supplement is None else supplement
+        co_champions = cfg.BIG12_CO_CHAMPIONS if co_champions is None else co_champions
     problems = []
     scraped = _load_scraped(directory, problems)
     for sport, columns in cfg.COMPARABLE_TITLES.items():
@@ -167,10 +201,11 @@ def load_big12_titles(directory=None, supplement=None):
         if missing:
             problems.append(f'comparable sport {sport!r} missing column(s) {sorted(missing)}')
     extra = _load_supplement(supplement, scraped, problems)
+    co = _load_co_champions(co_champions, scraped, problems)
     if problems:
         raise DataValidationError(directory, problems)
 
-    titles = pd.concat([scraped, extra], ignore_index=True)
+    titles = pd.concat([scraped, extra, co], ignore_index=True)
     titles = titles[~titles['champion'].isin(['', '—'])].copy()
     titles['academic_year'] = [academic_year(s, y) for s, y in zip(titles['sport'], titles['Season'], strict=True)]
     return titles.reset_index(drop=True)

@@ -16,11 +16,11 @@ Titles are a sparse yes/no outcome: OU has about 12 chances a year and wins 2–
 
 - Diff the scraped titles against `sec_results.csv` and resolve every mismatch.
 - Upgrade confirmed rows to `high` confidence.
-- Fill the two unknown women's soccer tournament outcomes and OU's missing 2022-23 Directors' Cup rank.
+- Fill OU's 2024 women's soccer record and its missing 2022-23 Directors' Cup rank.
 
-## 3. Fix shared-title undercounting in the Big 12 scrape (network)
+## 3. Teach the scraper to read shared titles (network)
 
-The scrape lists one name for some co-championships (for example, 1996 softball's regular season, likely shared with Oklahoma State). Re-scrape with the improved parser, which now counts skipped rows, and add the missing co-champions as supplement rows with sources.
+The parser skips Wikipedia's merged rows, so it still sees one name per shared title; the others are curated in `big12_co_champions.csv`. Expanding merged cells would let the scrape produce them directly. Then add women's tennis, and find a second source for the 26 medium-confidence co-championships.
 
 ## 4. Widen the control group
 
@@ -43,5 +43,6 @@ Conference titles barely register in football and men's basketball. Add SP+/FPI 
 - [x] Package and CLI (`ou-sec validate | report | site | scrape | all`)
 - [x] Validation that lists every problem; unknown outcomes kept separate from losses
 - [x] Backfill 2023-24 Big 12 season; settle the 1996 softball question
+- [x] Credit every Big 12 co-champion; separate men's and women's track
 - [x] Texas control group and exact conditional test
 - [x] Story page generated from data, with tests that fail if it is stale

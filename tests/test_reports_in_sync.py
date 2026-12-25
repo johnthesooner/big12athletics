@@ -26,10 +26,11 @@ def test_committed_csv_matches_regenerated(fresh, name):
 def test_report_quotes_current_rate_tests(fresh):
     text = REPORT.read_text(encoding='utf-8')
     tests = pd.read_csv(fresh / 'title_rate_tests.csv')
+    assert not tests['unknown_outcomes'].any(), 'report table needs an if-unknowns-were-titles column again'
     for _, r in tests.iterrows():
         row = (f"| {r['school']} | {r['baseline']} | {r['big12_rate_per_year']:.2f} | "
                f"{r['expected_titles_at_big12_rate']:.2f} | {r['observed_sec_titles']} | "
-               f"{r['p_at_most_observed']:.2f} | {r['p_if_unknowns_were_titles']:.2f} |")
+               f"{r['p_at_most_observed']:.2f} |")
         assert row in text, f'report statistics table is missing or stale: {row}'
 
 
@@ -37,7 +38,6 @@ def test_report_quotes_current_peer_test_and_share(fresh):
     text = REPORT.read_text(encoding='utf-8')
     pt = pd.read_csv(fresh / 'peer_tests.csv').iloc[0]
     assert f"P(OU ≤ {pt['focus_observed']}) = {pt['p_focus_at_most_observed']:.2f}" in text
-    assert f"{pt['p_if_focus_unknowns_were_titles']:.2f} if OU's two unknowns" in text
     share = pd.read_csv(fresh / 'big12_title_share_by_school.csv', index_col='champion')
     assert f"{int(share.loc['Oklahoma', 'titles'])} ({share.loc['Oklahoma', 'share']:.1%})" in text
     assert f"Texas ({int(share.loc['Texas', 'titles'])})" in text

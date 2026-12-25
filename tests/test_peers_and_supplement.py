@@ -112,3 +112,50 @@ def test_summary_includes_peer_tests_for_committed_data():
     assert summary['schools'] == ['Oklahoma', 'Texas']
     assert summary['peer_tests'].loc[0, 'peer'] == 'Texas'
     assert 'Women\'s Gymnastics' not in summary['per_school']['Texas']['basket']
+
+
+# ---------------------------------------------------------------- Big 12 co-champions
+
+CO_HEADER = ','.join(cfg.CO_CHAMPION_COLUMNS)
+CO_GOOD = 'Softball,2021,Regular Season,Oklahoma,high,https://x.org,'
+
+
+def write_co(tmp_path, *rows):
+    path = tmp_path / 'co.csv'
+    path.write_text('\n'.join([CO_HEADER, *rows]) + '\n', encoding='utf-8')
+    return path
+
+
+def test_co_champion_joins_the_scraped_champion(big12_dir, tmp_path):
+    titles = d.load_big12_titles(big12_dir, co_champions=write_co(tmp_path, CO_GOOD))
+    row = titles[(titles['sport'] == 'Softball') & (titles['title_type'] == 'Regular Season')]
+    assert set(row['champion']) == {'Texas', 'Oklahoma'}
+
+
+@pytest.mark.parametrize('rows, message', [
+    ([CO_GOOD.replace('2021', '2022')], 'no scraped title'),
+    ([CO_GOOD.replace('Oklahoma', 'Texas')], 'already credited'),
+    ([CO_GOOD, CO_GOOD], 'already credited'),
+    ([CO_GOOD.replace('Oklahoma', '')], 'champion is required'),
+    ([CO_GOOD.replace('high', 'sure')], 'confidence'),
+    ([CO_GOOD.replace('https://x.org', 'x.org')], 'https'),
+])
+def test_bad_co_champion_rows_rejected(big12_dir, tmp_path, rows, message):
+    with pytest.raises(d.DataValidationError, match=message):
+        d.load_big12_titles(big12_dir, co_champions=write_co(tmp_path, *rows))
+
+
+def test_every_title_marked_shared_has_all_its_champions():
+    """A dagger in the scrape means a tie, so one name alone is an undercount."""
+    titles, _, _ = d.load_all()
+    keys = ['sport', 'Season', 'title_type']
+    shared = titles[titles['shared']].groupby(keys).size()
+    names = titles.groupby(keys)['champion'].nunique()
+    assert names.loc[shared.index].min() >= 2
+
+
+def test_mens_and_womens_track_are_different_tables():
+    titles, _, _ = d.load_all()
+    outdoor = titles[(titles['title_type'] == 'Outdoor Champion') & (titles['Season'] == '2007')]
+    assert dict(zip(outdoor['sport'], outdoor['champion'], strict=True)) == {
+        "Men's Track & Field": 'Oklahoma', "Women's Track & Field": 'Texas A&M'}

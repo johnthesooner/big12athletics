@@ -30,6 +30,7 @@ Raw title counts are not comparable across leagues: sports, title types and leag
 
 - **Full history:** mean titles per year over every full Big 12 year (1996-97 to 2023-24, 28 years).
 - **Recent:** the last five Big 12 years (2019-20 to 2023-24). This is the headline baseline because programs change over three decades. It includes the COVID-cancelled spring of 2020, which slightly lowers it.
+- **Shared titles count in full for every co-champion,** in both leagues. The Big 12 tables name one school per title, so the others are added from `big12_co_champions.csv`.
 - Spring 1996 softball was a real Big 12 season, played a year before the other sports. Its titles count toward all-time totals but not the per-year baseline, so a softball-only year cannot distort the average.
 
 ## 3. Statistical tests
@@ -38,7 +39,7 @@ Raw title counts are not comparable across leagues: sports, title types and leag
 
 **Two-school test (exact conditional).** For Poisson counts X (OU) and Y (Texas), conditional on X + Y = n, X follows Binomial(n, p0), where p0 = E_OU / (E_OU + E_TX) and each E comes from that school's own recent baseline. This tests whether OU fell behind Texas *relative to where each started*. It is the count-data version of a two-group, two-period difference-in-differences.
 
-**Unknown outcomes.** A blank title flag means unknown, never "did not win". Tests are reported twice: as observed, and with every unknown counted as a title, the most favorable case for OU. If both versions agree, the unknowns don't matter.
+**Unknown outcomes.** A blank title flag means unknown, never "did not win". When any outcome is unknown, the tests are also run with every unknown counted as a title, the most favorable case for OU. No title outcome in the basket is unknown today, so both versions are identical.
 
 ### Assumptions and how they could fail
 
@@ -55,6 +56,7 @@ Raw title counts are not comparable across leagues: sports, title types and leag
 |---|---|---|
 | Big 12 champions 1996–2023 | Wikipedia scrape (`ou-sec scrape big12`) | Season format, duplicate sports, required columns. The scraper reports rows it skips |
 | Big 12 2023-24 | Curated (`big12_supplement.csv`) | Must fill a gap and never override scraped data; https source and confidence on every row; all co-champions listed |
+| Big 12 co-champions | Curated (`big12_co_champions.csv`) | May only join a title the scrape already has; no school credited twice; https source and confidence on every row. A test fails if any title marked shared has one champion |
 | SEC results | Curated (`sec_results.csv`) | Allowed flags, integer records, known sports, sources, no duplicates |
 | Directors' Cup | Curated (`directors_cup.csv`) | Positive ranks unless explicitly marked missing |
 

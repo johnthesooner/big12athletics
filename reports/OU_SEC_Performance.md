@@ -4,39 +4,41 @@
 
 ## Executive summary
 
-- **OU wins fewer conference titles in the SEC: 1.5 a year, against 2.40 in its last five Big 12 years.** In the seven sports it plays in both leagues, OU won 3 SEC titles in 2 years. Its recent Big 12 pace implied 4.80.
-- **Texas, which moved the same day from the same starting point, held steady.** Texas averaged 2.40 titles a year in its last five Big 12 years and 2.50 in the SEC (5 titles). This is the most informative comparison in the project, because it holds the conference change constant.
-- **Neither gap is statistically meaningful yet.** If OU had kept its recent Big 12 rate, a shortfall this size would happen about 29% of the time (p = 0.29). If OU and Texas were equally strong in the SEC, a 3-to-5 split or worse would happen about 36% of the time (p = 0.36). Two of OU's SEC outcomes are unknown (women's soccer tournaments). Counting them as titles only raises those p-values, to 0.65 and 0.62.
+- **OU wins fewer conference titles in the SEC: 1.5 a year, against 2.60 in its last five Big 12 years.** In the seven sports it plays in both leagues, OU won 3 SEC titles in 2 years. Its recent Big 12 pace implied 5.20.
+- **Texas, which moved the same day, slipped too, but by less.** Texas averaged 3.00 titles a year in its last five Big 12 years and 2.50 in the SEC (5 titles). That is a drop of 0.50 a year against 1.10 for OU. This is the most informative comparison in the project, because both schools made the same move.
+- **Neither gap is statistically meaningful yet.** If OU had kept its recent Big 12 rate, a shortfall this size would happen about 24% of the time (p = 0.24). If the move had cost both schools the same share of their titles, OU would win 3 or fewer of the 8 combined titles about 44% of the time (p = 0.44).
 - **Gymnastics shows the SEC's depth best.** OU won 15 Big 12 meet titles and won the NCAA title in both SEC years, yet lost both SEC Championship meets: by 0.275 to LSU and by 0.025 to Florida.
 - **Nationally, OU is as strong as ever.** It won 3 national titles in 2 SEC years (gymnastics twice and baseball in 2026) and finished 9th and 16th in the Directors' Cup. Oklahoma State, still in the Big 12, finished 29th and 28th. Texas finished 1st both years.
-- **Bottom line (my judgment, moderate confidence):** OU has kept its national standing but is converting it into fewer conference trophies, and is doing so worse than Texas. Two seasons cannot tell a real decline apart from a run of close losses. The 2026-27 and 2027-28 seasons will decide it.
+- **Bottom line (my judgment, moderate confidence):** OU has kept its national standing but is converting it into fewer conference trophies. Texas shows a smaller drop, so part of the decline may simply be the harder league. Two seasons cannot tell a real decline apart from a run of close losses. The 2026-27 and 2027-28 seasons will decide it.
 
 ## 1. Data and method
 
 | Layer | Source | Coverage | Trust |
 |---|---|---|---|
-| Big 12 history | `data/raw/big12_champions/` (scraped from Wikipedia) and `data/curated/big12_supplement.csv` (2023-24, curated with sources) | 13 sports, 1995-96 to 2023-24 | Medium (scrape) / high (supplement) |
+| Big 12 history | `data/raw/big12_champions/` (scraped from Wikipedia) with `data/curated/big12_co_champions.csv` (shared titles) and `data/curated/big12_supplement.csv` (2023-24) | 14 sports, 1995-96 to 2023-24 | Medium (scrape) / tagged per row (curated) |
 | SEC era | `data/curated/sec_results.csv`, one sourced row per school, sport and season | OU and Texas, 2024-25 and 2025-26 (30 rows) | Tagged per row: 19 high, 10 medium, 1 low |
 | National context | `data/curated/directors_cup.csv` | OU, Texas, Oklahoma State | High/medium |
 
-The build environment could not reach Wikipedia directly, so every curated row came from web-search results, cross-checked against a second source where possible. Conflicts are recorded in each row's `notes`. Full rules are in `docs/METHODOLOGY.md` and `docs/DATA_DICTIONARY.md`.
+The SEC rows came from web-search results, cross-checked against a second source where possible. In December 2026 the Big 12 history was compared with Wikipedia's live champions tables, which corrected two errors: 33 co-championships that the scrape had credited to one school only, and a "men's" track file that held the women's results. Conflicts are recorded in each row's `notes`. Full rules are in `docs/METHODOLOGY.md` and `docs/DATA_DICTIONARY.md`.
 
 **Comparable basket.** Only sports and title types that exist in both leagues count: baseball, softball, men's and women's basketball, women's soccer (regular season + tournament), volleyball (regular season), and women's gymnastics (championship meet). Texas has no gymnastics program, so its basket has six sports. Each school is compared with its *own* history in the same sports.
 
 ## 2. Big 12 baseline
 
-OU ranks **2nd** of 16 schools in all-time Big 12 titles in these records with 64 (11.7%), behind Texas (140). The total includes spring 1996, when the Big 12 held a softball season a year before other sports began. OU won both titles that year.
+OU ranks **2nd** of 16 schools in Big 12 titles in these records with 70 (11.0%), behind Texas (173) and one ahead of Nebraska (69). Women's tennis is not in these records, so the ranking is not a full all-sport count. The total includes spring 1996, when the Big 12 held a softball season a year before other sports began. OU won both titles that year.
 
 | Sport | Reg. season | Tournament/Meet | Total |
 |---|---|---|---|
 | Softball | 15 | 9 | 24 |
 | Women's Gymnastics | — | 15 | 15 |
-| Women's Basketball | 6 | 4 | 10 |
-| Men's Tennis | 2 | 3 | 5 |
+| Women's Basketball | 8 | 4 | 12 |
+| Men's Tennis | 3 | 3 | 6 |
 | Baseball | 1 | 3 | 4 |
-| Men's Basketball / Wrestling | 0 | 3 each | 3 each |
+| Men's Basketball | 1 | 3 | 4 |
+| Wrestling | 0 | 3 | 3 |
+| Men's Track & Field | — | 2 (1 indoor, 1 outdoor) | 2 |
 
-In the comparable basket OU averaged **1.93** titles a year over 28 full Big 12 years and **2.40** over its last five, with 4 in its final season.
+In the comparable basket OU averaged **2.04** titles a year over 28 full Big 12 years and **2.60** over its last five, with 4 in each of its final two seasons.
 
 ## 3. SEC era, sport by sport (Oklahoma)
 
@@ -49,23 +51,23 @@ In the comparable basket OU averaged **1.93** titles a year over 28 full Big 12 
 | W Basketball | 11-5, Sweet 16 | 11-5, Sweet 16 | 0 | — |
 | M Basketball | 6-12, NCAA first round | 7-11, missed NCAA | 0 | — |
 | Volleyball | 8-8, NCAA second round | 7-8 | 0 | — |
-| W Soccer | record and tournament *unknown* | 3-4-3; tournament *unknown* | 0 (2 unknown) | — |
+| W Soccer | record *unknown*, missed SEC tournament | 3-4-3, lost SEC tournament opener | 0 | — |
 
 **Texas for comparison:** baseball won the 2025 SEC regular season, softball won the 2026 SEC tournament and both national titles, women's basketball shared the 2025 regular season and won the 2026 tournament, and soccer won the 2024 tournament. Football reached the 2024 SEC title game.
 
 ## 4. Statistics
 
-| School | Baseline | Rate/yr | Expected in 2 SEC yrs | Observed | P(≤ observed) | P if unknowns were titles |
-|---|---|---|---|---|---|---|
-| Oklahoma | Big 12 full history | 1.93 | 3.86 | 3 | 0.46 | 0.81 |
-| Oklahoma | Big 12 last 5 years | 2.40 | 4.80 | 3 | 0.29 | 0.65 |
-| Texas | Big 12 full history | 1.75 | 3.50 | 5 | 0.86 | 0.86 |
-| Texas | Big 12 last 5 years | 2.40 | 4.80 | 5 | 0.65 | 0.65 |
+| School | Baseline | Rate/yr | Expected in 2 SEC yrs | Observed | P(≤ observed) |
+|---|---|---|---|---|---|
+| Oklahoma | Big 12 full history | 2.04 | 4.07 | 3 | 0.42 |
+| Oklahoma | Big 12 last 5 years | 2.60 | 5.20 | 3 | 0.24 |
+| Texas | Big 12 full history | 2.00 | 4.00 | 5 | 0.79 |
+| Texas | Big 12 last 5 years | 3.00 | 6.00 | 5 | 0.45 |
 
-**OU vs Texas, exact conditional test:** given 8 combined SEC titles and equal expected rates, OU's share follows Binomial(8, 0.5). P(OU ≤ 3) = 0.36, or 0.62 if OU's two unknowns were titles.
+**OU vs Texas, exact conditional test:** given 8 combined SEC titles and each school's own recent Big 12 rate, OU's share follows Binomial(8, 0.464). P(OU ≤ 3) = 0.44.
 
-- **ELI5:** OU won one or two fewer titles than usual and Texas didn't. Coin flips go that way often enough that two seasons can't prove anything.
-- **Intermediate:** At p ≈ 0.3 neither result is close to the usual 0.05 threshold. For the OU-vs-Texas gap to reach it, OU would have needed 0 titles against Texas's 5, or 1 against 7 or more.
+- **ELI5:** OU won about two fewer titles than usual and Texas about one fewer. Luck alone does that often enough that two seasons can't prove anything.
+- **Intermediate:** At p = 0.24 and 0.44, neither result is close to the usual 0.05 threshold. For the OU-vs-Texas gap to reach it, OU would have needed 0 titles against Texas's 5, or 1 against 8 or more.
 - **Advanced:** Both tests assume titles are independent Poisson events at a constant rate. Titles cluster within a sport (softball's regular-season and tournament titles are correlated), which inflates variance and makes these p-values *too small*, if anything. The SEC's depth should also lower the true rate for everyone. The Texas comparison absorbs that shared conference effect, which is why it is the better test.
 - **Expert:** The design is a two-unit, two-period difference-in-differences with count outcomes. The natural next model is a Poisson GLM, titles ~ school × era with log-exposure (sports in basket), or better, a continuous outcome: conference finish percentile per sport-season with sport fixed effects. That needs final standings, not title lists. See `docs/ROADMAP.md`.
 
@@ -73,7 +75,7 @@ In the comparable basket OU averaged **1.93** titles a year over 28 full Big 12 
 
 - **Small n.** Two SEC seasons, two schools.
 - **Search-sourced SEC data.** 10 of 30 rows are medium confidence and 1 is low. Notable conflicts: OU men's basketball 2025-26 (19-15 vs 21-16), and Texas's 2024 volleyball finish (single source).
-- **Shared Big 12 titles may be undercounted** before 2023-24. The scraped tables list one name for some co-championships. One example found: 1996 softball's regular season was likely shared with Oklahoma State, which the scraped row omits.
+- **Most older shared titles rest on one source.** All 33 added co-championships come from Wikipedia's champions list. The ones that move OU's comparable titles or either school's five-year baseline were confirmed against a school or conference release, and the other 26 are tagged medium. 1996 softball stays credited to OU alone, as Wikipedia lists it, although an earlier note suspected it was shared with Oklahoma State.
 - **Volleyball and gymnastics titles mean different things in each league.** The SEC re-launched a volleyball tournament in 2025, and SEC gymnastics added a regular-season title. Both are excluded from the comparable basket.
 - **Basket differs by school** (7 sports for OU, 6 for Texas). Each school is measured against its own baseline in its own basket, so the comparison is rates against rates, not raw counts.
 

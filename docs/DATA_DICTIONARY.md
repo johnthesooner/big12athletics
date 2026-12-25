@@ -11,7 +11,7 @@ One file per sport, scraped from Wikipedia's *List of Big 12 Conference champion
 | `Season` | 4-digit year. Spring and winter sports use the spring year (2023 = 2022-23). Fall sports (volleyball, soccer, cross country) use the fall year (2022 = 2022-23) |
 | title columns | `Regular Season`, `Tournament`, `Champion`, `Indoor Champion`, `Outdoor Champion` (capitalization is normalized on load) |
 
-Cell conventions: `†` = shared title (only one co-champion is named), `—` = no title awarded, `[a]` = footnote (stripped).
+Cell conventions: `†` = shared title (only one co-champion is named here; the rest are in `big12_co_champions.csv`), `—` = no title awarded, `[a]` = footnote (stripped).
 
 ## `data/curated/big12_supplement.csv`
 
@@ -27,6 +27,20 @@ Big 12 seasons missing from the scrape (currently OU's final year, 2023-24). It 
 | `confidence` | high/medium/low | high = 2+ agreeing sources |
 | `source_url` | https URL | Required |
 | `notes` | text | Scores, conflicts, caveats |
+
+Until December 2026 the file named `Men's_Track_&_Field` held the women's results, probably because both Wikipedia tables had the same caption and one overwrote the other. It was renamed, and the men's table was added from Wikipedia on 2026-12-25. Women's tennis was never captured.
+
+## `data/curated/big12_co_champions.csv`
+
+The other schools in a shared Big 12 title. A row may only join a title the scrape already has.
+
+| Column | Type | Rules |
+|---|---|---|
+| `sport`, `season_label`, `column` | | Must match a scraped title |
+| `champion` | text | One school per row; must not already be credited |
+| `confidence` | high/medium/low | high = 2+ agreeing sources |
+| `source_url` | https URL | Required |
+| `notes` | text | |
 
 ## `data/curated/sec_results.csv`
 

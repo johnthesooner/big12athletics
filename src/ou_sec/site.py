@@ -255,10 +255,11 @@ def numbers_table(headers, rows):
 
 def collect_sources(sec, cup):
     urls = list(dict.fromkeys(list(sec['source'].dropna()) + list(cup['source'].dropna())))
-    if cfg.BIG12_SUPPLEMENT.exists():
-        with open(cfg.BIG12_SUPPLEMENT, encoding='utf-8') as f:
-            urls += [r['source_url'] for r in csv.DictReader(f) if r['source_url'] not in urls]
-    return urls
+    for path in (cfg.BIG12_SUPPLEMENT, cfg.BIG12_CO_CHAMPIONS):
+        if path.exists():
+            with open(path, encoding='utf-8') as f:
+                urls += [r['source_url'] for r in csv.DictReader(f)]
+    return list(dict.fromkeys(urls))
 
 
 def build_context(summary, sec, cup):
@@ -319,7 +320,7 @@ def render(summary, sec, cup):
         (f'{c["ou_rate"]:.1f}', 'SEC titles per year',
          f'vs {c["ou_recent"]:.1f} in its last five Big 12 years'),
         (f'{tx["sec_rate"]:.1f}' if tx is not None else '—', 'Texas, same move',
-         f'vs {tx["big12_rate_recent"]:.1f} before; Texas held steady' if tx is not None else ''),
+         f'vs {tx["big12_rate_recent"]:.1f} in its last five Big 12 years' if tx is not None else ''),
         (str(len(c['ou_nat'])), f'national titles in {sec_years} SEC years', nat_list),
         (cup_ranks.replace(' and ', ' / '), "Directors' Cup rank", 'best all-around programs nationally'),
     ]
@@ -328,16 +329,30 @@ def render(summary, sec, cup):
 
     pt_html = ''
     if pt is not None:
-        pt_html = (f'<p>Is OU\'s gap behind Texas real? Both schools started from the same place, '
-                   f'{c["ou_recent"]:.1f} titles a year in their last five Big 12 seasons. Since then OU has won '
-                   f'{int(pt["focus_observed"])} and Texas {int(pt["peer_observed"])}. If the two programs were '
-                   f'equally strong in the SEC, a split at least this lopsided would happen about '
+        pt_html = (f'<p>Did OU really slip more than Texas? In their last five Big 12 seasons OU averaged '
+                   f'{c["ou_recent"]:.1f} titles a year and Texas {tx["big12_rate_recent"]:.1f}. Since then OU has won '
+                   f'{int(pt["focus_observed"])} and Texas {int(pt["peer_observed"])}. If the move had cost both '
+                   f'programs the same share of their titles, OU would do this badly or worse about '
                    f'<strong>{round(pt["p_focus_at_most_observed"] * 100)}% of the time</strong> by chance. That is '
                    f'too often to call it a real difference yet.</p>')
     sources_html = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(u)}</a></li>'
                            for u in c['sources'])
     cc = c['conf_counts']
     conf_line = ', '.join(f'{cc.get(k, 0)} {k}' for k in ('high', 'medium', 'low', 'missing') if cc.get(k))
+
+    any_unknown = bool(ou['sec_per_year']['unknown'].sum())
+    dashed = (' Dashed outlines are outcomes we could not confirm: the most OU could have won.' if any_unknown else '')
+    unknown_note = (' and the statistics are given both ways' if any_unknown
+                    else '. No title outcome in the comparison is unknown today')
+    texas_line = 'and two seasons is all there is to go on'
+    if tx is not None:
+        change = f'{tx["sec_rate"]:.1f} against {tx["big12_rate_recent"]:.1f}'
+        if tx['change_vs_recent'] >= 0:
+            texas_line = f'while Texas, which moved the same day, has not slipped ({change})'
+        elif tx['change_vs_recent'] > peers.at[cfg.FOCUS_SCHOOL, 'change_vs_recent']:
+            texas_line = f'and Texas, which moved the same day, has slipped too, but by less ({change})'
+        else:
+            texas_line = f'and Texas, which moved the same day, has slipped at least as much ({change})'
 
     body = f'''
 <header class="masthead">
@@ -346,7 +361,7 @@ def render(summary, sec, cup):
     <h1>Did Oklahoma lose ground in the SEC?</h1>
     <p class="dek">Oklahoma left the Big 12 for the SEC in July 2024. Two seasons in, it wins
     <strong>{e(c['direction'])} conference titles</strong> ({c['ou_rate']:.1f} a year against {c['ou_recent']:.1f}),
-    while Texas, which moved the same day, has held steady. But two seasons is too short to rule out luck, and on the
+    {texas_line}. But two seasons is too short to rule out luck, and on the
     national stage OU is as strong as ever.</p>
   </div>
 </header>
@@ -357,9 +372,9 @@ def render(summary, sec, cup):
   <section>
     <h2>The short answer</h2>
     <ul class="answers">
-      <li><strong>Fewer conference trophies, mostly by margin.</strong> OU won {int(recent['observed_sec_titles'])}
+      <li><strong>Fewer conference trophies.</strong> OU won {int(recent['observed_sec_titles'])}
       comparable SEC titles in {sec_years} years. At its recent Big 12 pace it would have expected about
-      {recent['expected_titles_at_big12_rate']:.1f}. Several of its "misses" were close: gymnastics lost the SEC
+      {recent['expected_titles_at_big12_rate']:.1f}. Some of its "misses" were close: gymnastics lost the SEC
       meet by 0.275 and then 0.025 points while winning the national title both years.</li>
       <li><strong>Not yet distinguishable from bad luck.</strong> A shortfall this size would happen about
       {round(recent['p_at_most_observed'] * 100)}% of the time even if nothing had
@@ -373,12 +388,11 @@ def render(summary, sec, cup):
   <section>
     <h2>Thirty years of conference titles</h2>
     <p class="lede">Each column counts the conference titles OU won that year in the {len(ou['basket'])} sports it
-    plays in both leagues. Grey is the Big 12; crimson is the SEC. Dashed outlines are outcomes we could not
-    confirm: the most OU could have won.</p>
+    plays in both leagues. Grey is the Big 12; crimson is the SEC.{dashed}</p>
     <figure class="figure">
       <div class="chart-scroll">{titles_chart(ou['big12_per_year'], ou['sec_per_year'], cfg.FOCUS_SCHOOL)}</div>
       <figcaption>OU ranks {ordinal(c['rank'])} of {len(c['share'])} schools in all-time Big 12 titles in
-      these records ({int(c['share'].at[cfg.FOCUS_SCHOOL, 'titles'])}){e(c['ahead'])}. Its final Big 12
+      these records, which lack women's tennis ({int(c['share'].at[cfg.FOCUS_SCHOOL, 'titles'])}){e(c['ahead'])}. Its final Big 12
       year, {e(s['big12_last_year'])}, was one of its best.</figcaption>
       <details><summary>Show the numbers</summary>{t1}</details>
     </figure>
@@ -419,11 +433,11 @@ def render(summary, sec, cup):
   <section>
     <h2>How sure are we?</h2>
     <div class="levels">
-      <div><h3>In one sentence</h3><p>OU won one or two fewer titles than usual, which happens often enough by
+      <div><h3>In one sentence</h3><p>OU won about two fewer titles than usual, which happens often enough by
       chance that two seasons cannot prove the SEC move hurt.</p></div>
       <div><h3>The method</h3><p>We treat each year's titles like a random count with OU's Big 12 average as the
       expected value (a Poisson model), and ask how often a count this low would show up anyway. For the Texas
-      comparison we ask how often two equally matched programs would split their titles this unevenly.</p></div>
+      comparison we ask how often the split would favor Texas this much if the move had cost both the same share of titles.</p></div>
       <div><h3>What could mislead</h3><p>Titles cluster: softball's regular-season and tournament titles tend to
       come together, which makes streaks look more meaningful than they are. And the SEC is deeper, so the true
       title rate should fall. Neither model captures that, which is why we report them as sanity checks.</p></div>
@@ -435,14 +449,14 @@ def render(summary, sec, cup):
     <h2>About the data</h2>
     <ul>
       <li><strong>Big 12 history</strong> comes from Wikipedia's champions tables (scraped), with OU's final season
-      (2023-24) added by hand from official sources.</li>
+      (2023-24) and the co-champions those scraped tables left out added by hand from cited sources.</li>
       <li><strong>SEC seasons</strong> are curated by hand: {len(sec)} sport-seasons for OU and Texas, each with a
       source and a confidence level ({e(conf_line)}).</li>
       <li><strong>Compared like with like.</strong> Only sports and titles that exist in both leagues count. SEC
       gymnastics' regular-season title is excluded because the Big 12 had no equivalent. Football is excluded
       because the Big 12 tables do not track it.</li>
       <li><strong>Unknown is not the same as a loss.</strong> Where a result could not be confirmed it is shown as
-      unknown and the statistics are given both ways.</li>
+      unknown{unknown_note}.</li>
     </ul>
     <details><summary>All {len(c['sources'])} sources</summary><ol class="sources">{sources_html}</ol></details>
   </section>

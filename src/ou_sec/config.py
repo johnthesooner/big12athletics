@@ -8,6 +8,7 @@ ROOT = Path(os.environ.get('OU_SEC_ROOT', Path(__file__).resolve().parents[2]))
 DATA_DIR = ROOT / 'data'
 BIG12_DIR = DATA_DIR / 'raw' / 'big12_champions'
 BIG12_SUPPLEMENT = DATA_DIR / 'curated' / 'big12_supplement.csv'
+BIG12_CO_CHAMPIONS = DATA_DIR / 'curated' / 'big12_co_champions.csv'
 SEC_RESULTS = DATA_DIR / 'curated' / 'sec_results.csv'
 DIRECTORS_CUP = DATA_DIR / 'curated' / 'directors_cup.csv'
 REPORTS_DIR = ROOT / 'reports'
@@ -53,5 +54,6 @@ SEC_INT_COLUMNS = ('conf_wins', 'conf_losses', 'conf_ties')
 CUP_COLUMNS = ['academic_year', 'school', 'conference', 'rank', 'confidence', 'source']
 SUPPLEMENT_COLUMNS = ['sport', 'season_label', 'column', 'champion', 'shared',
                       'confidence', 'source_url', 'notes']
+CO_CHAMPION_COLUMNS = ['sport', 'season_label', 'column', 'champion', 'confidence', 'source_url', 'notes']
 
 SCHOOL_COLORS = {'Oklahoma': '#841617', 'Texas': '#bf5700', 'Oklahoma State': '#5c5c5c'}

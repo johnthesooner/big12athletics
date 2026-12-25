@@ -1,8 +1,9 @@
-sport,Champion,Regular Season,Tournament,Total
-Softball,0,15,9,24
-Women's Gymnastics,15,0,0,15
-Women's Basketball,0,6,4,10
-Men's Tennis,0,2,3,5
-Baseball,0,1,3,4
-Men's Basketball,0,0,3,3
-Wrestling,0,0,3,3
+sport,Champion,Indoor Champion,Outdoor Champion,Regular Season,Tournament,Total
+Softball,0,0,0,15,9,24
+Women's Gymnastics,15,0,0,0,0,15
+Women's Basketball,0,0,0,8,4,12
+Men's Tennis,0,0,0,3,3,6
+Baseball,0,0,0,1,3,4
+Men's Basketball,0,0,0,1,3,4
+Wrestling,0,0,0,0,3,3
+Men's Track & Field,0,1,1,0,0,2
