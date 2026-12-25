@@ -1,0 +1,34 @@
+sport,season_label,column,champion,confidence,source_url,notes
+Baseball,2005,Regular Season,Nebraska,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Baseball,2011,Regular Season,Texas A&M,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Baseball,2017,Regular Season,Texas Tech,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Baseball,2021,Regular Season,Texas,high,https://big12sports.com/news/2021/5/22/baseball-tcu-earns-third-big-12-regular-season-title.aspx,"Shared with TCU, both 17-7; texaslonghorns.com agrees"
+Baseball,2023,Regular Season,Texas,high,https://texaslonghorns.com/news/2023/5/20/baseball-wins-big-12-championship,Three-way tie at 15-9 with Oklahoma State and West Virginia; Dallas Morning News and KSAL agree
+Baseball,2023,Regular Season,West Virginia,high,https://texaslonghorns.com/news/2023/5/20/baseball-wins-big-12-championship,Three-way tie at 15-9 with Oklahoma State and Texas; Dallas Morning News and KSAL agree
+Men's Basketball,2005,Regular Season,Oklahoma,high,https://soonersports.com/news/2005/3/7/208391204,"Shared with Kansas, both 12-4; Wikipedia champions list agrees"
+Men's Basketball,2006,Regular Season,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Basketball,2008,Regular Season,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Basketball,2013,Regular Season,Kansas State,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Basketball,2019,Regular Season,Texas Tech,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Basketball,2022,Regular Season,Kansas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Tennis,2006,Regular Season,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Tennis,2008,Regular Season,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Tennis,2014,Regular Season,Oklahoma,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Tennis,2014,Regular Season,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Tennis,2015,Regular Season,Baylor,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Tennis,2016,Regular Season,Texas Tech,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Tennis,2021,Regular Season,TCU,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Tennis,2021,Regular Season,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Men's Track & Field,2007,Indoor Champion,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Volleyball,2007,Champion,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Volleyball,2008,Champion,Texas,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Volleyball,2019,Champion,Texas,high,https://texaslonghorns.com/news/2019/11/30/no-4-volleyball-earns-share-of-2019-big-12-title,"Shared with Baylor, both 15-1; baylorbears.com agrees"
+Women's Basketball,2000,Regular Season,Oklahoma,high,https://soonersports.com/news/2000/3/1/208407051,Three-way tie at 13-3 with Iowa State and Texas Tech; Wikipedia champions list agrees
+Women's Basketball,2000,Regular Season,Texas Tech,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Women's Basketball,2004,Regular Season,Kansas State,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Women's Basketball,2007,Regular Season,Texas A&M,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Women's Basketball,2014,Regular Season,West Virginia,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Women's Basketball,2023,Regular Season,Oklahoma,high,https://big12sports.com/news/2023/3/4/womens-basketball-oklahoma-texas-share-2023-big-12-wbb-regular-season-seeds-set-for-championship.aspx,"Shared with Texas, both 14-4; Big 12 release and soonersports.com agree"
+Women's Soccer,2004,Regular Season,Texas A&M,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Wrestling,2009,Tournament,Nebraska,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
+Wrestling,2021,Tournament,Oklahoma State,medium,https://en.wikipedia.org/wiki/List_of_Big_12_Conference_champions,
