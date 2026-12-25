@@ -392,7 +392,8 @@ def render(summary, sec, cup):
     <figure class="figure">
       <div class="chart-scroll">{titles_chart(ou['big12_per_year'], ou['sec_per_year'], cfg.FOCUS_SCHOOL)}</div>
       <figcaption>OU ranks {ordinal(c['rank'])} of {len(c['share'])} schools in all-time Big 12 titles in
-      these records, which lack women's tennis ({int(c['share'].at[cfg.FOCUS_SCHOOL, 'titles'])}){e(c['ahead'])}. Its final Big 12
+      these records, which lack women's tennis
+      ({int(c['share'].at[cfg.FOCUS_SCHOOL, 'titles'])}){e(c['ahead'])}. Its final Big 12
       year, {e(s['big12_last_year'])}, was one of its best.</figcaption>
       <details><summary>Show the numbers</summary>{t1}</details>
     </figure>
@@ -437,7 +438,8 @@ def render(summary, sec, cup):
       chance that two seasons cannot prove the SEC move hurt.</p></div>
       <div><h3>The method</h3><p>We treat each year's titles like a random count with OU's Big 12 average as the
       expected value (a Poisson model), and ask how often a count this low would show up anyway. For the Texas
-      comparison we ask how often the split would favor Texas this much if the move had cost both the same share of titles.</p></div>
+      comparison we ask how often the split would favor Texas this much if the move had cost both
+      the same share of titles.</p></div>
       <div><h3>What could mislead</h3><p>Titles cluster: softball's regular-season and tournament titles tend to
       come together, which makes streaks look more meaningful than they are. And the SEC is deeper, so the true
       title rate should fall. Neither model captures that, which is why we report them as sanity checks.</p></div>
