@@ -12,7 +12,6 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import __version__
 from . import config as cfg
 from .data import year_range
 
@@ -357,7 +356,7 @@ def render(summary, sec, cup):
     body = f'''
 <header class="masthead">
   <div class="wrap">
-    <p class="eyebrow">College athletics · conference realignment · seasons through {e(last_sec)}</p>
+    <p class="eyebrow">College sports · seasons through {e(last_sec)}</p>
     <h1>Did Oklahoma lose ground in the SEC?</h1>
     <p class="dek">Oklahoma left the Big 12 for the SEC in July 2024. Two seasons in, it wins
     <strong>{e(c['direction'])} conference titles</strong> ({c['ou_rate']:.1f} a year against {c['ou_recent']:.1f}),
@@ -373,10 +372,11 @@ def render(summary, sec, cup):
     <h2>The short answer</h2>
     <ul class="answers">
       <li><strong>Fewer conference trophies.</strong> OU won {int(recent['observed_sec_titles'])}
-      comparable SEC titles in {sec_years} years. At its recent Big 12 pace it would have expected about
+      SEC titles in {sec_years} years, in the sports and events both leagues have.
+      At its recent Big 12 pace it would have expected about
       {recent['expected_titles_at_big12_rate']:.1f}. Some of its "misses" were close: gymnastics lost the SEC
       meet by 0.275 and then 0.025 points while winning the national title both years.</li>
-      <li><strong>Not yet distinguishable from bad luck.</strong> A shortfall this size would happen about
+      <li><strong>It could be bad luck.</strong> A shortfall this size would happen about
       {round(recent['p_at_most_observed'] * 100)}% of the time even if nothing had
       changed{' (statistically significant)' if sig else ''}.</li>
       <li><strong>Still elite nationally.</strong> OU won {len(c['ou_nat'])} national championships in its first
@@ -434,15 +434,15 @@ def render(summary, sec, cup):
   <section>
     <h2>How sure are we?</h2>
     <div class="levels">
-      <div><h3>In one sentence</h3><p>OU won about two fewer titles than usual, which happens often enough by
+      <div><h3>In short</h3><p>OU won about two fewer titles than usual, which happens often enough by
       chance that two seasons cannot prove the SEC move hurt.</p></div>
-      <div><h3>The method</h3><p>We treat each year's titles like a random count with OU's Big 12 average as the
-      expected value (a Poisson model), and ask how often a count this low would show up anyway. For the Texas
+      <div><h3>The method</h3><p>We take OU's Big 12 average as the expected number of titles each year (a Poisson
+      model), and ask how often a count this low would show up anyway. For the Texas
       comparison we ask how often the split would favor Texas this much if the move had cost both
       the same share of titles.</p></div>
       <div><h3>What could mislead</h3><p>Titles cluster: softball's regular-season and tournament titles tend to
-      come together, which makes streaks look more meaningful than they are. And the SEC is deeper, so the true
-      title rate should fall. Neither model captures that, which is why we report them as sanity checks.</p></div>
+      come together, which makes streaks look more meaningful than they are. And the SEC is deeper, so titles
+      should be harder to win. Neither model accounts for that, so treat both as rough checks.</p></div>
     </div>
     <details><summary>Full statistical table</summary>{t4}</details>
   </section>
@@ -452,9 +452,9 @@ def render(summary, sec, cup):
     <ul>
       <li><strong>Big 12 history</strong> comes from Wikipedia's champions tables (scraped), with OU's final season
       (2023-24) and the co-champions those scraped tables left out added by hand from cited sources.</li>
-      <li><strong>SEC seasons</strong> are curated by hand: {len(sec)} sport-seasons for OU and Texas, each with a
+      <li><strong>SEC seasons</strong> were entered by hand: {len(sec)} sport-seasons for OU and Texas, each with a
       source and a confidence level ({e(conf_line)}).</li>
-      <li><strong>Compared like with like.</strong> Only sports and titles that exist in both leagues count. SEC
+      <li><strong>Like is compared with like.</strong> Only sports and titles that exist in both leagues count. SEC
       gymnastics' regular-season title is excluded because the Big 12 had no equivalent. Football is excluded
       because the Big 12 tables do not track it.</li>
       <li><strong>Unknown is not the same as a loss.</strong> Where a result could not be confirmed it is shown as
@@ -465,9 +465,9 @@ def render(summary, sec, cup):
 </main>
 
 <footer class="wrap footer">
-  <p>Built by a tested Python pipeline (<code>ou-sec all</code>) that validates every input, regenerates every
-  number on this page, and fails if anything drifts. Code and data:
-  <a href="{REPO_URL}" target="_blank" rel="noopener">{REPO_URL.replace('https://', '')}</a> · v{e(__version__)}</p>
+  <p>By <strong>John Seals</strong>, data analyst ·
+  <a href="https://www.linkedin.com/in/johnparkerseals/" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="{REPO_URL}" target="_blank" rel="noopener">Code and data on GitHub</a></p>
 </footer>
 <div class="tooltip" id="tooltip" role="status" hidden></div>
 '''
