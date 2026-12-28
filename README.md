@@ -27,8 +27,8 @@ with Texas, which moved the same day.
 
 ## How it works
 
-1. A scraper collects 28 years of Big 12 champions from Wikipedia. I entered the SEC results by hand, each with a source and
-   a confidence level.
+1. A scraper collects 28 years of Big 12 champions from Wikipedia. The SEC results
+   aren't scraped. Each one has a source and a confidence level.
 2. Python checks every row and lists every problem it finds. An unknown result is never counted as a loss.
 3. One command rebuilds the tables, charts and web page. Tests fail if the tables or the page are out of date.
 
@@ -55,3 +55,6 @@ make check      # run the tests
 - Two SEC seasons is a small sample.
 - Of the 30 SEC results, 19 are high confidence, 10 medium and 1 low.
 - Most older shared Big 12 titles rest on Wikipedia alone.
+
+Claude, an AI model, wrote much of the analysis code and helped collect the SEC results. Every SEC result lists its source,
+and tests check the data on each change.
