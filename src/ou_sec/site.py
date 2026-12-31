@@ -361,7 +361,7 @@ def render(summary, sec, cup):
     <p class="dek">Oklahoma left the Big 12 for the SEC in July 2024. Two seasons in, it wins
     <strong>{e(c['direction'])} conference titles</strong> ({c['ou_rate']:.1f} a year against {c['ou_recent']:.1f}),
     {texas_line}. But two seasons is too short to rule out luck, and on the
-    national stage OU is as strong as ever.</p>
+    national stage OU is still strong.</p>
   </div>
 </header>
 
@@ -474,6 +474,19 @@ def render(summary, sec, cup):
     return body
 
 
+# What LinkedIn, Slack and the like show when someone shares the link.
+PREVIEW_TAGS = f'''<meta property="og:type" content="website">
+<meta property="og:url" content="{cfg.SITE_URL}">
+<meta property="og:title" content="Did Oklahoma lose ground in the SEC?">
+<meta property="og:description" content="Fewer conference titles, but two seasons can't rule out bad luck.">
+<meta property="og:image" content="{cfg.SITE_URL}{cfg.SHARE_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bar chart of Oklahoma's conference titles per year, 1996-97 to 2025-26">
+<meta name="twitter:card" content="summary_large_image">
+'''
+
+
 def build_site(summary, sec, cup, out=cfg.SITE_PATH, fragment_out=None):
     """Write the full page; optionally also the head+body fragment used for the artifact."""
     template = TEMPLATE.read_text(encoding='utf-8')
@@ -484,7 +497,7 @@ def build_site(summary, sec, cup, out=cfg.SITE_PATH, fragment_out=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-                   + head + '</head>\n<body>\n' + body + script + '</body>\n</html>\n', encoding='utf-8')
+                   + PREVIEW_TAGS + head + '</head>\n<body>\n' + body + script + '</body>\n</html>\n', encoding='utf-8')
     if fragment_out:
         Path(fragment_out).write_text(fragment, encoding='utf-8')
     return out

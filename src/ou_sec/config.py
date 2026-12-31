@@ -13,6 +13,8 @@ SEC_RESULTS = DATA_DIR / 'curated' / 'sec_results.csv'
 DIRECTORS_CUP = DATA_DIR / 'curated' / 'directors_cup.csv'
 REPORTS_DIR = ROOT / 'reports'
 SITE_PATH = ROOT / 'docs' / 'index.html'
+SITE_URL = 'https://johnthesooner.github.io/big12athletics/'
+SHARE_IMAGE = 'share.png'          # link preview, written next to the page
 
 FOCUS_SCHOOL = 'Oklahoma'
 PEER_SCHOOLS = ('Texas',)          # joined the SEC on the same day: natural control

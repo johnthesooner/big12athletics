@@ -28,6 +28,16 @@ def test_full_page_and_fragment_shapes(page):
     assert full.count('<svg') == 3
 
 
+def test_link_preview_image_exists_at_the_stated_size(page):
+    full, fragment = page
+    assert f'<meta property="og:image" content="{cfg.SITE_URL}{cfg.SHARE_IMAGE}">' in full
+    assert 'og:image' not in fragment
+    png = cfg.SITE_PATH.with_name(cfg.SHARE_IMAGE).read_bytes()
+    width, height = (int.from_bytes(png[i:i + 4], 'big') for i in (16, 20))
+    assert (width, height) == (1200, 630)
+    assert f'og:image:width" content="{width}"' in full and f'og:image:height" content="{height}"' in full
+
+
 def test_page_quotes_current_numbers(inputs, page):
     summary, _, _ = inputs
     full, _ = page

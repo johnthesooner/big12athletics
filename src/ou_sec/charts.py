@@ -17,11 +17,12 @@ def _finish(fig, ax, path):
     plt.close(fig)
 
 
-def plot_title_rates(big12_per_year, sec_per_year, path, school=cfg.FOCUS_SCHOOL, n_sports=None):
+def plot_title_rates(big12_per_year, sec_per_year, path, school=cfg.FOCUS_SCHOOL, n_sports=None,
+                     figsize=(11, 4.5), title=None):
     color = cfg.SCHOOL_COLORS.get(school, '#333')
     years = year_range(big12_per_year.index[0], sec_per_year.index[-1])
     x = {y: i for i, y in enumerate(years)}
-    fig, ax = plt.subplots(figsize=(11, 4.5))
+    fig, ax = plt.subplots(figsize=figsize)
     ax.bar([x[y] for y in big12_per_year.index], big12_per_year.values, color=BIG12_GREY, label='Big 12')
     ax.bar([x[y] for y in sec_per_year.index], sec_per_year['titles'].values, color=color, label='SEC')
     if sec_per_year['unknown'].any():
@@ -35,10 +36,16 @@ def plot_title_rates(big12_per_year, sec_per_year, path, school=cfg.FOCUS_SCHOOL
     ax.yaxis.get_major_locator().set_params(integer=True)
     ax.set_ylabel('Conference titles won')
     n = n_sports or len(cfg.COMPARABLE_TITLES)
-    ax.set_title(f'{school} conference titles per year, comparable {n}-sport basket')
+    ax.set_title(title or f'{school} conference titles per year, comparable {n}-sport basket')
     ax.tick_params(axis='x', rotation=60, labelsize=8)
     ax.legend(frameon=False, loc='upper left')
     _finish(fig, ax, path)
+
+
+def plot_share_image(big12_per_year, sec_per_year, path):
+    """The titles chart at 1200 x 630 pixels, the size link previews use."""
+    plot_title_rates(big12_per_year, sec_per_year, path, figsize=(8, 4.2),
+                     title='Did Oklahoma lose ground in the SEC? Conference titles per year')
 
 
 def plot_peer_comparison(peers, path):

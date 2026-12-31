@@ -45,9 +45,13 @@ def cmd_report(args):
 
 
 def cmd_site(args):
+    from .charts import plot_share_image
     from .site import build_site
     titles, sec, cup = _load_or_exit()
-    path = build_site(build_summary(titles, sec), sec, cup, args.out, getattr(args, 'fragment', None))
+    summary = build_summary(titles, sec)
+    path = build_site(summary, sec, cup, args.out, getattr(args, 'fragment', None))
+    focus = summary['per_school'][cfg.FOCUS_SCHOOL]
+    plot_share_image(focus['big12_per_year'], focus['sec_per_year'], path.with_name(cfg.SHARE_IMAGE))
     print(f'Wrote {path}')
     return 0
 
