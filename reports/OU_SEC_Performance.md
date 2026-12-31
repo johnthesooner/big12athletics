@@ -8,7 +8,7 @@
 - **Texas, which moved the same day, slipped too, but by less.** Texas averaged 3.00 titles a year in its last five Big 12 years and 2.50 in the SEC (5 titles). That is a drop of 0.50 a year against 1.10 for OU. This is the most informative comparison in the project, because both schools made the same move.
 - **Neither gap is statistically meaningful yet.** If OU had kept its recent Big 12 rate, a shortfall this size would happen about 24% of the time (p = 0.24). If the move had cost both schools the same share of their titles, OU would win 3 or fewer of the 8 combined titles about 44% of the time (p = 0.44).
 - **Gymnastics shows the SEC's depth best.** OU won 15 Big 12 meet titles and won the NCAA title in both SEC years, yet lost both SEC Championship meets: by 0.275 to LSU and by 0.025 to Florida.
-- **Nationally, OU is as strong as ever.** It won 3 national titles in 2 SEC years (gymnastics twice and baseball in 2026) and finished 9th and 16th in the Directors' Cup. Oklahoma State, still in the Big 12, finished 29th and 28th. Texas finished 1st both years.
+- **Nationally, OU is still strong.** It won 3 national titles in 2 SEC years (gymnastics twice and baseball in 2026) and finished 9th and 16th in the Directors' Cup. Oklahoma State, still in the Big 12, finished 29th and 28th. Texas finished 1st both years.
 - **Bottom line (my judgment, moderate confidence):** OU has kept its national standing but is converting it into fewer conference trophies. Texas shows a smaller drop, so part of the decline may simply be the harder league. Two seasons cannot tell a real decline apart from a run of close losses. The 2026-27 and 2027-28 seasons will decide it.
 
 ## 1. Data and method
